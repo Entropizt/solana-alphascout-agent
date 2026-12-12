@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solana AlphaScout &amp; Treasury Agent — Autonomous Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">AS</span>
+    <div>
+      <h1>Solana AlphaScout &amp; Treasury Agent</h1>
+      <p class="brand-sub">Autonomous mission console · Solana mainnet-beta · non-custodial execution</p>
+    </div>
+  </div>
+  <div class="topbar-status">
+    <span class="pill pill-live"><i class="dot" aria-hidden="true"></i> Agent online</span>
+    <span class="pill">Reasoner: scout-v3</span>
+    <span class="pill pill-source">Data powered by CoinGecko API</span>
+  </div>
+</header>
+<main class="console">
+  <section class="panel" id="mission">
+    <div class="panel-head">
+      <h2><span class="step-num">1</span> Mission Setup</h2>
+      <p class="panel-sub">Pick a preset, lock the treasury budget, then launch the autonomous run.</p>
+    </div>
+    <div class="mission-grid">
+      <label class="field">
+        <span class="field-label">Mission preset</span>
+        <select id="preset" name="preset">
+          <option value="defi-treasury-audit" selected>DeFi Treasury Audit</option>
+          <option value="trending-pools-scout">Trending Pools Scout</option>
+          <option value="meme-risk-watch">Meme Risk Watch</option>
+        </select>
+      </label>
+      <fieldset class="field">
+        <legend class="field-label">Treasury budget</legend>
+        <div class="segmented" role="radiogroup" aria-label="Treasury budget">
+          <label class="seg"><input type="radio" name="budget" value="5000"><span>$5,000</span></label>
+          <label class="seg"><input type="radio" name="budget" value="10000" checked><span>$10,000</span></label>
+          <label class="seg"><input type="radio" name="budget" value="50000"><span>$50,000</span></label>
+        </div>
+      </fieldset>
+      <div class="field field-actions">
+        <button id="run-agent" class="btn btn-primary" type="button">Run Autonomous Agent</button>
+        <p class="hint">Agent plans the run, calls CoinGecko tools, scores risk and returns an execution plan.</p>
+      </div>
+    </div>
+    <ul class="flags"><li>Max slippage 0.60%</li><li>Min pool liquidity $250k</li><li>Stablecoin floor 35%</li><li>Per-asset cap 25%</li></ul>
+  </section>
+  <section class="panel" id="trace">
+    <div class="panel-head">
+      <h2><span class="step-num">2</span> Agent Tool-Call Trace</h2>
+      <p class="panel-sub">Step-by-step CoinGecko API calls with status badges, response times and extracted signals.</p>
+    </div>
+    <ol class="trace">
+      <li class="trace-step">
+        <div class="trace-head">
+          <span class="trace-idx">01</span>
+          <code class="trace-tool">GET /coins/markets?vs_currency=usd&amp;category=defi&amp;per_page=42</code>
+          <span class="badge badge-ok">200 OK</span><span class="latency">182 ms</span>
+        </div>
+        <p class="trace-signal"><strong>Signal:</strong> 42 DeFi assets ranked; top-10 concentration 61.4% — diversified core eligible.</p>
+      </li>
+      <li class="trace-step">
+        <div class="trace-head">
+          <span class="trace-idx">02</span>
+          <code class="trace-tool">GET /coins/solana/market_chart?vs_currency=usd&amp;days=90</code>
+          <span class="badge badge-ok">200 OK</span><span class="latency">214 ms</span>
+        </div>
+        <p class="trace-signal"><strong>Signal:</strong> SOL 90d volatility 3.8% daily, trend +18.2%, max drawdown -12.6% — inside mandate.</p>
+      </li>
+      <li class="trace-step">
+        <div class="trace-head">
+          <span class="trace-idx">03</span>
+          <code class="trace-tool">GET /search/trending?include_platform=true</code>
+          <span class="badge badge-warn">200 · rate-limit retry 1</span><span class="latency">466 ms</span>
+        </div>
+        <p class="trace-signal"><strong>Signal:</strong> 7 trending Solana pools; 3 with search interest +400% and unlocked supply &gt; 55%.</p>
+      </li>
+      <li class="trace-step">
+        <div class="trace-head">
+          <span class="trace-idx">04</span>
+          <code class="trace-tool">GET /coins/{id}/market_data?vs_currency=usd&amp;include_24hr_change=true</code>
+          <span class="badge badge-ok">200 OK</span><span class="latency">198 ms</span>
+        </div>
+        <p class="trace-signal"><strong>Signal:</strong> JUP liquidity $412M, spread 0.04%; JTO liquidity $118M — below $250k floor, rejected.</p>
+      </li>
+      <li class="trace-step">
+        <div class="trace-head">
+          <span class="trace-idx">05</span>
+          <code class="trace-tool">agent.reason → confidence scoring + allocation solver</code>
+          <span class="badge badge-run">running</span><span class="latency">1.24 s</span>
+        </div>
+        <p class="trace-signal"><strong>Signal:</strong> 5 assets passed filters, 2 quarantined for meme risk; plan compiled with 35% stablecoin floor.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="panel" id="verdict">
+    <div class="panel-head">
+      <h2><span class="step-num">3</span> Evidence-Backed Verdict &amp; Action Plan</h2>
+      <p class="panel-sub">Confidence index, quoted CoinGecko evidence and the allocation the agent submits on-chain.</p>
+    </div>
+    <div class="verdict-grid">
+      <div class="confidence">
+        <span class="field-label">Confidence index</span>
+        <p class="confidence-score">82<span class="confidence-max">/100</span></p>
+        <div class="meter" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" style="width: 82%"></span></div>
+        <p class="hint">High confidence: 5/5 tool-calls resolved, liquidity and drawdown filters cleared.</p>
+      </div>
+      <blockquote class="memo">
+        <p class="memo-title">Evidence memo</p>
+        <p>“SOL 90d volatility 3.8% daily, trend +18.2%, max drawdown -12.6%” — core position sized first.</p>
+        <p>“JUP liquidity $412M, spread 0.04%” — execution cost modelled at 0.60% max slippage.</p>
+        <p>“JTO liquidity $118M — below $250k floor” — excluded, quarantined for meme risk.</p>
+        <p>“risk-on regime score 0.71” — net exposure raised to 65% of treasury.</p>
+      </blockquote>
+    </div>
+    <div class="alloc-cards">
+      <article class="alloc-card"><header><span class="asset">SOL</span><span class="badge badge-ok">BUY</span></header><p class="alloc-pct">30%</p><div class="meter"><span class="meter-fill" style="width: 30%"></span></div><p class="alloc-note">Core position · $3,000 · drawdown inside mandate</p></article>
+      <article class="alloc-card"><header><span class="asset">JUP</span><span class="badge badge-ok">BUY</span></header><p class="alloc-pct">25%</p><div class="meter"><span class="meter-fill" style="width: 25%"></span></div><p class="alloc-note">DeFi beta · $2,500 · liquidity $412M</p></article>
+      <article class="alloc-card"><header><span class="asset">JitoSOL</span><span class="badge badge-info">STAKE</span></header><p class="alloc-pct">10%</p><div class="meter"><span class="meter-fill" style="width: 10%"></span></div><p class="alloc-note">Liquid staking yield 6.8% APY</p></article>
+      <article class="alloc-card"><header><span class="asset">USDC</span><span class="badge badge-neutral">HOLD</span></header><p class="alloc-pct">35%</p><div class="meter"><span class="meter-fill" style="width: 35%"></span></div><p class="alloc-note">Stablecoin floor · dry powder for re-entry</p></article>
+    </div>
+    <div class="verdict-actions">
+      <p class="hint">Plan hash 0x7c4a…e19f · valid 15 min · non-custodial swap route via Solana aggregator.</p>
+      <button id="copy-plan" class="btn btn-ghost" type="button">Copy JSON Execution Plan</button>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <p class="attribution">Data powered by CoinGecko API</p>
+  <p class="footer-note">Autonomous output — not financial advice. Verify every on-chain action before signing.</p>
+</footer>
+</body>
+</html>
