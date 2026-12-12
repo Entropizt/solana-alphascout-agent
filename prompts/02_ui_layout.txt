@@ -1,0 +1,7 @@
+Создай файлы site/index.html (120-140 строк) и site/styles.css (125-145 строк) для автономного агента "Solana AlphaScout & Treasury Agent".
+Требования:
+1. Современный тёмный интерфейс агентской консоли: выбор пресета миссии (DeFi Treasury Audit, Trending Pools Scout, Meme Risk Watch), выбор бюджета ($5,000 / $10,000 / $50,000) и кнопка "Run Autonomous Agent".
+2. Секция "Agent Tool-Call Trace": пошаговая лента вызовов CoinGecko API с бейджами статуса, временем ответа и извлечёнными сигналами.
+3. Секция "Evidence-Backed Verdict & Action Plan": итоговый индекс уверенности 0-100, доказательное мемо с цитатами метрик, таблица/карточки распределения (asset, action, allocation %) и кнопка "Copy JSON Execution Plan".
+4. Внизу страницы обязательная видимая атрибуция: "Data powered by CoinGecko API".
+Не вызывай run_command и не читай .env.

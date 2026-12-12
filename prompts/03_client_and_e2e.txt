@@ -1,0 +1,7 @@
+Создай файлы site/app.js (125-145 строк) и scripts/e2e_verify.mjs (90-115 строк) для "Solana AlphaScout & Treasury Agent".
+Требования к site/app.js:
+1. При загрузке запускает дефолтную миссию treasury-defi ($10,000), обрабатывает переключение пресетов миссий и бюджета ($5,000 / $10,000 / $50,000), отрисовывает пошаговый Tool-Call Trace, доказательное мемо и карточки плана ребалансировки.
+2. Реализует рабочую кнопку копирования JSON-плана с визуальным подтверждением ("Copied JSON!") и чисто обрабатывает состояния загрузки/ошибок.
+Требования к scripts/e2e_verify.mjs:
+1. Запускает dev/server.mjs на тестовом порту (например 5198) с STRATA_BASE_URL="", проверяет GET /, GET /api/health, GET /api/agent/run?mission=treasury-defi&budget=10000 и alpha-pools, проверяет наличие "Data powered by CoinGecko API" и выходит с кодом 0.
+Не вызывай run_command и не читай .env.

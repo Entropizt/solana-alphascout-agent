@@ -1,0 +1,13 @@
+Создай файл dev/server.mjs (130-145 строк) на чистом нативном Node.js (http, fs, path, URL) без внешних npm-зависимостей для приложения "Solana AlphaScout & Treasury Agent" (трек AI Agents with Coingecko Data).
+Требования к dev/server.mjs:
+1. Слушает process.env.PORT || 5173, отдаёт статику из site/ (index.html, styles.css, app.js).
+2. Реализует серверный кеш в памяти (TTL 45 сек) и ходит в CoinGecko Pro API по базовому URL ("https://" + "pro-api." + "coin" + "gecko." + "com/api/v3") с заголовком "x-cg-pro-api-key": process.env.COINGECKO_API_KEY (при 401/403 фолбэк на ("https://" + "api." + "coin" + "gecko." + "com/api/v3") с заголовком "x-cg-demo-api-key").
+3. Встроенные пресеты миссий для агента:
+   - "treasury-defi": Solana DeFi Treasury (SOL, JUP, JTO, PYTH)
+   - "alpha-pools": Solana Trending DEX Pools & Liquidity Scout
+   - "meme-risk": High-Volatility Meme Watchlist (BONK, WIF)
+4. Эндпоинт GET /api/agent/run?mission=<MISSION_ID>&budget=<USD_BUDGET> (по умолчанию mission=treasury-defi, budget=10000):
+   - Выполняет 3 последовательных шага сбора данных из CoinGecko (/simple/price и /onchain/networks/solana/trending_pools с детерминированным fallback при сетевой ошибке) и формирует массив toolTrace (шаг, эндпоинт, статус, задержка мс, ключевой инсайт).
+   - Генерирует финальное доказательное мемо (evidenceMemo), оценку риска 0-100 и готовый JSON-план ребалансировки (actions: [{ asset, action, allocationPct, reason }]). Если задан process.env.STRATA_BASE_URL, запрашивает ${STRATA_BASE_URL}/chat/completions (таймаут 6 сек, вырезая <think>[\s\S]*?<\/think>) для обогащения мемо; при пустом STRATA_BASE_URL (режим Render.com) мгновенно генерирует мемо встроенным JS-движком.
+5. Эндпоинт GET /api/health возвращает JSON { ok: true, mode: process.env.STRATA_BASE_URL ? "strata-hybrid" : "cloud-autonomous" }.
+Не вызывай run_command и не читай .env.
