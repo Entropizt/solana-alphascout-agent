@@ -139,3 +139,5 @@ fieldset { margin: 0; padding: 0; border: 0; }
   .console { padding: 20px 16px 28px; }
   .topbar { padding: 18px 16px; }
 }
+
+header, .topbar, footer, .footer { max-width: 1180px; margin-left: auto; margin-right: auto; }
